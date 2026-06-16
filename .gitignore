@@ -54,3 +54,4 @@ dmypy.json
 
 # Environment Variables File
 .env*
+/result

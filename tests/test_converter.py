@@ -67,4 +67,24 @@ def test_find_soffice_not_found(mock_which):
     assert mock_which.call_count == 2
 
 # Test get_convertible_files
-def test_get_convertible_files(temp_files
+def test_get_convertible_files(temp_files):
+    """Test that only supported office files are selected for conversion."""
+    source_dir, _, file_pptx, file_odp, file_txt = temp_files
+    
+    convertible_files = converter.get_convertible_files(source_dir)
+    
+    assert file_pptx in convertible_files
+    assert file_odp in convertible_files
+    assert file_txt not in convertible_files
+    assert len(convertible_files) == 2
+
+def test_get_convertible_files_empty_dir(tmp_path):
+    """Test with an empty directory."""
+    empty_dir = tmp_path / "empty"
+    empty_dir.mkdir()
+    
+    assert converter.get_convertible_files(empty_dir) == []
+
+def test_get_convertible_files_nonexistent_dir():
+    """Test with a directory that doesn't exist."""
+    assert converter.get_convertible_files(Path("/nonexistent/path")) == []
